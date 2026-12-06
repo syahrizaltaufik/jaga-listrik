@@ -150,7 +150,7 @@ aside{flex:none;height:38dvh;max-height:none;min-height:0}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796550847";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796551145";</script>
 <header>
  <div class="logo">Jaga Listrik <b>Nusantara</b></div>
  <div class="co" id="co"></div>
@@ -1867,8 +1867,8 @@ var ced={logo:0,col:'#3bd4ff'};
 function showCedit(){var c=J.getState().cos[J.me()];ced.logo=c.logo|0;ced.col=c.col;var lg='',cg='',i;for(i=0;i<LOGOS.length;i++)lg+='<button type="button" data-act="clogo" data-i="'+i+'" aria-label="Logo '+(LNAMES[i]||i)+'"></button>';COLS.forEach(function(x){cg+='<button type="button" data-act="ccol" data-c="'+x+'" style="background:'+x+'" aria-label="Warna"></button>'});
  $('imodal').innerHTML='<div class="mbox ibox"><h2>Ubah profil perusahaan</h2><label class="t" for="cnIn">Nama perusahaan</label><input id="cnIn" class="inp" maxlength="28" value="'+esc(c.name)+'" style="width:100%;margin:6px 0 10px"><div class="lgrid" id="clg" role="group" aria-label="Pilih logo">'+lg+'</div><div class="cgrid" id="ccg" role="group" aria-label="Pilih warna">'+cg+'</div><p class="note">Perubahan terlihat oleh semua pemain di room. Pemain yang masih memakai versi lama mungkin baru melihatnya setelah memuat ulang.</p><div class="cb"><button class="btn ghost" data-act="closeInfo">Batal</button><button class="btn big" data-act="csave">Simpan</button></div></div>';$('imodal').className='show';paintCedit()}
 function paintCedit(){var b=document.querySelectorAll('#clg button'),i;for(i=0;i<b.length;i++){var ix=+b[i].getAttribute('data-i');b[i].classList.toggle('on',ix===ced.logo);b[i].innerHTML=logoSvg(ix,ced.col,'100%')}b=document.querySelectorAll('#ccg button');for(i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].getAttribute('data-c')===ced.col)}
-var rkCat='fin';
-var RK_CL={fin:['Keuangan','Finance'],svc:['Layanan','Service'],eco:['Hijau','Green'],mvp:['MVP','MVP']};
+var rkCat='mvp';
+var RK_CL={mvp:['MVP','MVP'],fin:['Keuangan','Finance'],svc:['Layanan','Service'],eco:['Hijau','Green']};
 var RK_REN=['sun','wind','hydro','geo','bm','mh','tid','mg','ws'];
 var RK_SUB={fin:['worth','net','mar'],svc:['share','rel'],eco:['green']};
 var RK_SN={worth:['Kekayaan','Wealth'],net:['Laba harian (7 hr)','Daily profit (7d avg)'],mar:['Margin','Margin'],share:['Pangsa pasar','Market share'],rel:['Keandalan','Reliability'],green:['Porsi hijau','Green share']};
@@ -1880,7 +1880,7 @@ function renderComp(){var S=J.getState(),rk=J.ranking(),sh=shares(),h=hdr('comp'
  var ids=Object.keys(RS),nn=ids.length,ALLK=['worth','net','mar','share','rel','green'];ids.forEach(function(id){RS[id].pt={};RS[id].pos={}});
  ALLK.forEach(function(k){ids.forEach(function(id){var ps_=0;ids.forEach(function(o){if(rkKey(k,RS[o])>rkKey(k,RS[id]))ps_++});RS[id].pt[k]=nn>1?(nn-1-ps_)/(nn-1)*100:100;RS[id].pos[k]=ps_+1})});
  ids.forEach(function(id){var s=RS[id],t=0;['fin','svc','eco'].forEach(function(cat){var a=0;RK_SUB[cat].forEach(function(k){a+=s.pt[k]});s[cat]=a/RK_SUB[cat].length;t+=s[cat]});s.mvp=t/3});
- h+='<div class="cb">';Object.keys(RK_CL).forEach(function(k){h+='<button class="btn sm'+(rkCat===k?'':' ghost')+'" data-act="rkcat" data-c="'+k+'">'+RK_CL[k][wEn()?1:0]+'</button> '});h+='</div>';
+ h+='<div class="cb">';Object.keys(RK_CL).forEach(function(k){h+='<button class="btn sm'+(rkCat===k?'':' ghost')+'" data-act="rkcat" data-c="'+k+'">'+RK_CL[k][wEn()?1:0]+'</button> '});h+='</div><div style="height:10px"></div>';
  rk=rk.slice().sort(function(a,b){return RS[b.id][rkCat]-RS[a.id][rkCat]});
  rk.forEach(function(r,i){var c=S.cos[r.id],mine=S.plants.filter(function(p){return p.co===c.id}),cnt={},mw=0;mine.forEach(function(p){cnt[p.t]=(cnt[p.t]||0)+1;mw+=pst(p).mw});
   var kinds=J.TKEYS.filter(function(k){return cnt[k]}).map(function(k){return cnt[k]+'× '+T[k].n.split(' ')[0]}).join(', ');
