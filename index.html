@@ -203,7 +203,7 @@ header{position:sticky;top:0;z-index:40}
 /* riset: grup dropdown */
 details.rg{background:var(--p1);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 10px}details.rg>summary{cursor:pointer;font-weight:700;padding:10px 2px;list-style:none;display:flex;gap:8px;align-items:center}details.rg>summary::-webkit-details-marker{display:none}details.rg>summary::after{content:'▾';margin-left:auto;color:var(--mu);transition:transform .2s}details.rg[open]>summary::after{transform:rotate(180deg)}details.rg[open]{padding-bottom:6px}
 /* SDM */
-.hrb{display:inline-flex;gap:2px;margin:0 8px}.hrb i{width:9px;height:9px;border-radius:2px;background:#E2D4BA}.hrb i.on{background:#F67E04}.hrr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:.82rem}.hrr>span{min-width:96px}
+.rlb{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;max-width:300px}.rlb b{color:var(--cy)}.hrb{display:inline-flex;gap:2px;margin:0 8px}.hrb i{width:9px;height:9px;border-radius:2px;background:#E2D4BA}.hrb i.on{background:#F67E04}.hrr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:.82rem}.hrr>span{min-width:96px}
 /* tombol batalkan pilihan lokasi */
 .tcard .btn.on{background:#FBE7CB;color:#8A4A00;border:1.5px solid var(--cy);box-shadow:none}
 /* seragam: kontrol header */
@@ -214,7 +214,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796822342";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796822702";</script>
 <header>
  <div class="logo">Jaga Listrik <b>Nusantara</b> <span class="edbadge">EDISI BROMO</span></div>
  <div class="co" id="co"></div>
@@ -2206,7 +2206,7 @@ function renderReg(){var S=J.getState(),R=J.regInfo(),y=J.yNow(),h=hdr('reg','Re
  $('p-reg').innerHTML=detNotes(h,'rg')}
 var detOp={};document.addEventListener('toggle',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-n'))detOp[t.getAttribute('data-n')]=t.open?1:0},true);
 function detNotes(h,pre){var n=0;return h.replace(/<p class="note">([\s\S]*?)<\/p>/g,function(m,b){var tx=b.replace(/<[^>]*>/g,'');if(tx.length<110)return m;var k=pre+(n++),w=tx.split(' ').slice(0,5).join(' ')+'…';[['Bila ada indikasi korupsi','Cara kerja audit korupsi'],['Pemerintah meninjau','Cara batas tarif ditentukan'],['Tarif tidak boleh','Aturan batas bawah tarif'],['Cost-plus','Beda cost-plus dan price cap'],['Lebih dekat dari','Aturan jarak izin lingkungan'],['Insentif','Cara insentif bekerja']].forEach(function(q){if(tx.indexOf(q[0])===0)w=q[1]});return '<details class="rg" data-n="'+k+'"'+(detOp[k]?' open':'')+'><summary>'+w+'</summary>'+m+'</details>'})}
-function hrBar(lv){var s='<span class="hrb" aria-label="Level '+lv+' dari 10">';for(var i=0;i<10;i++)s+='<i'+(i<lv?' on':'')+'></i>';return s+'</span>'}
+function hrBar(lv){var s='<span class="hrb" aria-label="Level '+lv+' dari 10">';for(var i=0;i<10;i++)s+='<i'+(i<lv?' class="on"':'')+'></i>';return s+'</span>'}
 var HRFX={ops:'keluaran hingga +5%',mnt:'gangguan hingga −30%, biaya rawat hingga −25%',fin:'bunga pinjaman hingga −30%',eng:'biaya bangun hingga −8%',ses:'protes warga hingga −40%'};
 var sdmOp={st:1,sk:0,tm:0};
 document.addEventListener('toggle',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-g')){sdmOp[t.getAttribute('data-g')]=t.open?1:0}},true);
@@ -3108,7 +3108,7 @@ function join(code){
     var host=arr.filter(function(x){return x.v&&x.v.host})[0];
     if(!host){S.err='Room tidak ditemukan.';return}
     if(host.v.ed!==ED){S.err='Room ini dibuat di edisi pertama (aturan berbeda) dan tidak bisa dimasuki dari Edisi Bromo. Buat room baru atau minta kode room Edisi Bromo.';return}
-    if((host.v.req||1)>SIMV){S.err='Room ini butuh versi game yang lebih baru (versi simulasi '+(host.v.req||1)+', milikmu '+SIMV+'). Muat ulang halaman dengan refresh keras, lalu coba lagi.';return}
+    if((host.v.req||1)>SIMV){S.err='Room ini butuh versi game yang lebih baru (versi simulasi '+(host.v.req||1)+', milikmu '+SIMV+'). Tekan tombol Muat ulang di bawah, lalu coba lagi.';return}
     if(arr.length>=(host.v.max||MAXP)&&!arr.some(function(x){return x.uid===S.uid})){S.err='Room penuh (maksimal '+(host.v.max||MAXP)+' pemain).';return}
     var p=prof(),old=arr.filter(function(x){return x.uid===S.uid})[0],v={room:code,name:p.name,logo:p.logo,col:p.col,joinedAt:old?old.v.joinedAt:Date.now(),host:false,ed:ED};
     if(old)return Promise.resolve().then(function(){S.code=code;S.me=old.v;watch(code)});
@@ -3153,7 +3153,7 @@ function paint(){
     S.list.forEach(function(x){h+='<div class="lnrow"><div><i class="dot" style="background:'+esc(x.v.col||'#888')+'"></i> <b>'+esc(x.v.name||'?')+'</b>'+(x.v.host?' <span class="tr">pembuat</span>':'')+(x.uid===S.uid?' <span class="tr tM">kamu</span>':'')+'</div></div>'});
     if(!host)h+='<p class="note">Menunggu data room…</p>';
     if(host&&S.me&&host.uid===S.uid&&rmax()<MAXH)h+='<div class="cb"><button class="btn sm" data-on="morep"'+(S.busy?' disabled':'')+'>Naikkan batas pemain ke '+(rmax()+1)+'</button></div><p class="note">Hanya pembuat room yang bisa menaikkan batas. Pastikan semua pemain sudah memakai versi terbaru sebelum pemain baru masuk.</p>';
-    if(host&&S.me&&need()>SIMV)h+='<p class="note bad"><b>Versi game Anda terlalu lama untuk room ini.</b> Room butuh versi simulasi '+need()+' (milik Anda '+SIMV+'). Muat ulang halaman dengan refresh keras.</p>';
+    if(host&&S.me&&need()>SIMV)h+='<p class="note bad"><b>Versi game Anda terlalu lama untuk room ini.</b> Room butuh versi simulasi '+need()+' (milik Anda '+SIMV+'). </p><button type="button" class="btn" onclick="location.reload()">Muat ulang</button>';
     if(host&&S.me&&host.uid===S.uid&&SIMV>need())h+='<div class="cb"><button class="btn sm" data-on="reqv"'+(S.busy?' disabled':'')+'>Wajibkan versi simulasi '+SIMV+' untuk room ini</button></div><p class="note">Pemain dengan versi lebih lama tidak bisa masuk dan dunia mereka berhenti sampai memperbarui. Umumkan dulu ke semua pemain supaya mereka memperbarui sebelum ini ditekan.</p>';
     if(host&&S.me&&host.uid===S.uid&&t0Of(host.v)==null)h+='<div class="cb"><button class="btn big" data-on="start"'+(S.busy||need()>SIMV?' disabled':'')+'>▶ Mulai waktu dunia</button></div><p class="note">Setelah ditekan, waktu berjalan terus dan tidak bisa dijeda lagi.</p>';
     if(host&&S.me)h+='<div class="cb"><button class="btn big" data-on="play"'+(need()>SIMV?' disabled':'')+'>'+(need()>SIMV?'Perbarui game dulu':'Masuk ke dunia bersama')+'</button></div>';
@@ -3288,7 +3288,7 @@ function startWorld(){
 }
 function tick(){
   if(!D.started||!S.room)return;
-  if(need()>SIMV){var mb2=$('mbusy');if(mb2){mb2.innerHTML='<span>Room ini kini butuh versi game yang lebih baru. Muat ulang halaman dengan refresh keras untuk melanjutkan.</span>';mb2.className='show'}return}
+  if(need()>SIMV){var mb2=$('mbusy');if(mb2){mb2.innerHTML='<div class="rlb"><b>Perlu pembaruan game</b><span>Room ini kini butuh versi game yang lebih baru. Muat ulang halaman agar bisa melanjutkan.</span><button type="button" class="btn" onclick="location.reload()">Muat ulang</button></div>';mb2.className='show'}return}
   if(!D.myLoaded){var mb3=$('mbmsg');if(mb3&&!D.entered)mb3.textContent=D.myErr?'Gagal memuat data perusahaanmu dari server. Periksa koneksi lalu muat ulang halaman.':'Memuat data perusahaanmu dari server…';return}
   var jl=J();if(!jl.getState()||!jl.getState().mp)return;
   var evs=buildEvents(),key=evs.length+':'+(evs.length?evs[evs.length-1].id:'');
