@@ -214,7 +214,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796801467";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796815574";</script>
 <header>
  <div class="logo">Jaga Listrik <b>Nusantara</b> <span class="edbadge">EDISI BROMO</span></div>
  <div class="co" id="co"></div>
@@ -1975,7 +1975,7 @@ function renderBuild(){var S=J.getState(),yy=J.yNow(),h=hdr('build','Bangun pemb
   h+='</div>';$('p-build').innerHTML=h;return}
  var k=bsel,t=T[k],e=eng[k],av=J.availB(k,yy),fuel=(k==='coal'||k==='gas'||k==='dsl'||k==='mg'||k==='bm'||k==='ws');
  if(av.indexOf(e.b)<0)e.b=av[0];
-h+='<div class="bback"><button type="button" class="btn ghost sm" data-act="bback">Kembali</button><b>'+t.n+'</b></div><p class="note">'+esc(t.d)+'</p>'+(J.DZ&&J.DZ[k]?'<div class="tcard erow'+(e.dz?' sel':'')+'" style="align-items:center"><div class="tb"><div class="th"><b>Rancang sendiri</b></div><p class="note">'+(e.dz?esc(J.plantName({t:k,dz:e.dz,nm:e.dzn,sc:J.sfNow()}))+' · '+fm(J.engCapex(k,{b:0,s:1,dz:e.dz})):'Susun komponen, jumlah unit, trafo, dan kontraktor sendiri, lengkap dengan gambar.')+'</p><div class="dzic">'+dzIb('dzopen',k,e.dz?'Ubah rancangan':'Rancang','<path d="M4 20h4l11-11-4-4L4 16z"/>',1,e.dz?'':'Rancang')+(e.dz?dzIb('dzopen',k,'Rancang baru','<path d="M12 5v14M5 12h14"/>','','','data-new="1"'):'')+(window.JLNDZ&&window.JLNDZ.count(k)?dzIb('dzopen',k,'Muat rancangan','<path d="M3 7h6l2 2h10v10H3z"/>','',window.JLNDZ.count(k),'data-load="1"'):'')+(e.dz?dzIb('dzclr',k,'Pakai paket standar','<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>'):'')+'</div></div></div>':'')+'<div class="lbl">Pilih mesin</div>';
+h+='<div class="bback"><button type="button" class="btn ghost sm" data-act="bback">Kembali</button><b>'+t.n+'</b></div><p class="note">'+esc(t.d)+'</p>'+(J.DZ&&J.DZ[k]?'<div class="tcard erow'+(e.dz?' sel':'')+'" style="align-items:center"><div class="tb"><div class="th"><b>Rancang sendiri</b></div><p class="note">'+(e.dz?'Rancangan tersimpan: '+esc(J.plantName({t:k,dz:e.dz,nm:e.dzn,sc:J.sfNow()}))+' · '+fm(J.engCapex(k,{b:0,s:1,dz:e.dz}))+'. Tekan Pilih lokasi untuk membangun di peta.':'Susun komponen, jumlah unit, trafo, dan kontraktor sendiri, lengkap dengan gambar.')+'</p><div class="dzic">'+dzIb('dzopen',k,e.dz?'Ubah rancangan':'Rancang','<path d="M4 20h4l11-11-4-4L4 16z"/>',1,e.dz?'':'Rancang')+(e.dz?dzIb('dzplace',k,'Pilih lokasi di peta','<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',1,'Pilih lokasi'):'')+(e.dz?dzIb('dzopen',k,'Rancang baru','<path d="M12 5v14M5 12h14"/>','','','data-new="1"'):'')+(window.JLNDZ&&window.JLNDZ.count(k)?dzIb('dzopen',k,'Muat rancangan','<path d="M3 7h6l2 2h10v10H3z"/>','',window.JLNDZ.count(k),'data-load="1"'):'')+(e.dz?dzIb('dzclr',k,'Pakai paket standar','<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>'):'')+'</div></div></div>':'')+'<div class="lbl">Pilih mesin</div>';
  var so='';J.SIZES[k].forEach(function(z,i){if(i>=3&&!(yy>=2000&&J.v4On()))return;so+='<button type="button" class="opt'+(e.s===i?' on':'')+'" data-act="size" data-t="'+k+'" data-i="'+i+'">'+z.n.split(' ')[0]+' '+J.fmw(z.mw*J.sfNow())+' MW</button>'});
  av.forEach(function(i){var B=J.BRANDS[k][i],q=engStB(k,i,e.s),c=J.engCapex(k,{b:i,s:e.s}),sel=build===k&&e.b===i&&!e.dz;
   h+='<div class="tcard erow'+(sel?' sel':'')+'"><div class="eimg">'+window.artSvg(k,'art',{s:e.s,b:i,code:B.code})+'</div><div class="tb"><div class="th"><b>'+B.n+' <small class="y0">'+B.y0+'</small></b><span class="pr">'+fm(c)+'</span></div><p class="note">'+esc(B.txt)+'</p><div class="lbl" title="Kapasitas" aria-label="Kapasitas">'+ico('bolt')+'</div><div class="opts">'+so+'</div><div class="ch">'+chipI('bolt',J.fmw(q.mw)+' MW','Kapasitas')+(k==='sto'?chipI('bolt',J.fmw(q.mw*J.SIZES.sto[e.s].h)+' MWh','Energi tersimpan'):'')+chipI('hammer',q.bd+' hr','Lama bangun')+chipI('wrench',q.mi+' hr · '+fm(q.mc),'Perawatan berkala')+(fuel?chipI('fuel','×'+x2(q.fuel/T[k].fuel),'Pemakaian bahan bakar'):t.fuel?chipI('fuel','kecil','Uap alam, biaya kecil'):chipI('sun','0','Tanpa bahan bakar'))+chipI('gauge','×'+x2(q.cf),'Hasil keluaran')+({hydro:['debit',2,'sungai','Debit rata-rata hanya menghasilkan sekitar 50% kapasitas. Debit sungai naik turun kira-kira 0,3 sampai 1,9 menurut musim dan cuaca.'],mh:['debit',2,'sungai','Debit rata-rata hanya menghasilkan sekitar 50% kapasitas. Debit sungai naik turun kira-kira 0,3 sampai 1,9 menurut musim dan cuaca.'],sun:['sinar',4,'tahunan','Sinar rata-rata hanya menghasilkan sekitar 25% kapasitas. Sinar naik turun kira-kira 0,25 sampai 1,9 menurut musim dan cuaca.'],wind:['angin',3.333,'tahunan','Angin rata-rata hanya menghasilkan sekitar 30% kapasitas. Angin naik turun kira-kira 0,05 sampai 2,5 menurut musim dan cuaca.']}[k]?(function(W){return chipI('gauge','penuh: '+W[0]+' ×'+x2(W[1]/q.cf),'Beban penuh (sama dengan kapasitas pasang) butuh '+W[0]+' ×'+x2(W[1]/q.cf)+' dari rata-rata '+W[2]+', yaitu '+W[0]+' × kualitas lokasi. '+W[3])})({hydro:['debit',2,'sungai','Debit rata-rata hanya menghasilkan sekitar 50% kapasitas. Debit sungai naik turun kira-kira 0,3 sampai 1,9 menurut musim dan cuaca.'],mh:['debit',2,'sungai','Debit rata-rata hanya menghasilkan sekitar 50% kapasitas. Debit sungai naik turun kira-kira 0,3 sampai 1,9 menurut musim dan cuaca.'],sun:['sinar',4,'tahunan','Sinar rata-rata hanya menghasilkan sekitar 25% kapasitas. Sinar naik turun kira-kira 0,25 sampai 1,9 menurut musim dan cuaca.'],wind:['angin',3.333,'tahunan','Angin rata-rata hanya menghasilkan sekitar 30% kapasitas. Angin naik turun kira-kira 0,05 sampai 2,5 menurut musim dan cuaca.']}[k]):'')+chipI('warn','×'+x2(q.rel),'Risiko gangguan')+'<button type="button" class="ibtn sm" data-act="info" data-k="stats" aria-label="Arti ikon" title="Arti ikon">i</button></div><button class="btn'+(sel?' on':'')+'" data-act="pick" data-t="'+k+'" data-b="'+i+'" title="'+esc(t.d+' '+B.txt)+'">'+ico('pin')+(sel?'Batalkan':'Pilih lokasi')+'</button></div></div>'});
@@ -2420,7 +2420,7 @@ function showReloc0(p,lon,lat){var R=relocRows(p,lon,lat);if(!R||!R.best){toast(
  '<tr><td>3. Jual saja, tanpa pindah</td><td class="r ok">+'+fm(sv)+'</td><td class="r">0</td><td class="r">–</td></tr></tbody></table></div>'+
  '<p class="note">Biaya bersih opsi 1 = harga bangun baru '+fm(nw)+' dikurangi hasil jual mesin lama '+fm(sv)+'. "Per tahun umur" membagi biaya dengan sisa umur mesin, jadi mesin yang masih bagus lebih untung dipindah, dan mesin yang sudah aus lebih baik diganti baru. Relokasi menambah keausan mesin.</p><div class="cb"><button class="btn ghost" data-act="relocCancel">Batal</button></div></div>';
  $('imodal').innerHTML=h;$('imodal').className=mob.matches?'show sheet':'show';focusPt(lon,lat)}
-function setBuild(t){relocId=null;build=t;pending=null;hideConfirm();$('hint').className=t?'show':'';if(t)$('hint').textContent='Klik daratan di peta untuk menempatkan '+T[t].n+'. Tekan Esc untuk batal.'+(TOUCH.matches?' Tahan jari lalu geser untuk melihat biaya, lepas untuk memilih.':'');cv.style.touchAction=t?'none':'';cv.style.cursor=t?'crosshair':'default';renderBuild()}
+function setBuild(t){relocId=null;build=t;pending=null;hideConfirm();$('hint').className=t?'show':'';if(t){var hk=$('hint');hk.innerHTML='<span>Pilih lokasi di peta untuk '+T[t].n+(TOUCH.matches?'. Tahan jari lalu geser untuk melihat biaya, lepas untuk memilih.':'. Klik daratan di peta.')+'</span> <button type="button" class="btn sm ghost" data-act="bcancel" style="margin-left:8px;padding:2px 10px">Batal</button>';hk.style.pointerEvents='auto';hk.style.whiteSpace='normal'}else{var hk2=$('hint');hk2.style.pointerEvents='';hk2.style.whiteSpace=''}cv.style.touchAction=t?'none':'';cv.style.cursor=t?'crosshair':'default';renderBuild()}
 document.addEventListener('click',function(e){var hp=document.getElementById('hintPop');if(hp)hp.remove();var b=e.target.closest('[data-act]');if(!b)return;if(b.getAttribute('data-act')==='hint'){var pd=document.createElement('div');pd.id='hintPop';pd.className='note';pd.textContent=TR(b.getAttribute('data-tx'));var rc=b.getBoundingClientRect();pd.style.cssText='position:fixed;z-index:99999;max-width:260px;padding:8px 10px;border-radius:8px;background:#0f1b2d;border:1px solid #2a4366;color:#e8eef7;font-size:12px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.5);left:'+Math.max(6,Math.min(innerWidth-270,rc.left))+'px;top:'+(rc.bottom+6)+'px';document.body.appendChild(pd);e.stopPropagation();return}var a=b.getAttribute('data-act'),id=+b.getAttribute('data-id'),r;
  if(a==='yrmore'){rvAll=!rvAll;showRival(+b.getAttribute('data-id'),true);return}
  if(a==='nudge'){nudgeBy(+b.getAttribute('data-dx'),+b.getAttribute('data-dy'));return}
@@ -2434,6 +2434,8 @@ document.addEventListener('click',function(e){var hp=document.getElementById('hi
  else if(a==='yrDet'){showYear(+b.getAttribute('data-id'),b.getAttribute('data-y'))}
  else if(a==='yrBack'){showRival(+b.getAttribute('data-id'))}
  else if(a==='bback'){bsel=null;renderBuild()}
+ else if(a==='bcancel'){var bt=build;setBuild(null);if(bt){bsel=bt;renderBuild()}toast(bt&&eng[bt]&&eng[bt].dz?'Penempatan dibatalkan. Rancanganmu tetap tersimpan. Tekan "Pilih lokasi" untuk melanjutkan, atau "Ubah rancangan" untuk mengedit.':'Penempatan dibatalkan.','info')}
+ else if(a==='dzplace'){setBuild(b.getAttribute('data-t'))}
  else if(a==='grid'){openGrid(b.getAttribute('data-g'))}
  else if(a==='gclose'){closeGrid()}
  else if(a==='gsel'){selId=+b.getAttribute('data-id');closeGrid();showTab('assets')}
@@ -3225,7 +3227,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('omodal')
 document.addEventListener('pointerdown',function(){window._lastAct=Date.now()},true);window._lastAct=Date.now();
 var D={logs:{},mine:[],subs:{},known:{},started:false,q:Promise.resolve(),seedN:1,catching:false,lateMin:1e9,full:false,evs:[],evKey:''};
 var CH=100;
-function resetD(){for(var k in D.subs){try{D.subs[k]&&D.subs[k]()}catch(e){}}D.logs={};D.mine=[];D.subs={};D.known={};D.started=false;D.init=0;D.entered=false;D.catching=false;D.lateMin=1e9;D.full=false;D.evs=[];D.evKey='';D.q=Promise.resolve();if(window.ONL)window.ONL.on=false}
+function resetD(){for(var k in D.subs){try{D.subs[k]&&D.subs[k]()}catch(e){}}D.logs={};D.mine=[];D.myLoaded=false;D.subs={};D.known={};D.started=false;D.init=0;D.entered=false;D.catching=false;D.lateMin=1e9;D.full=false;D.evs=[];D.evKey='';D.q=Promise.resolve();if(window.ONL)window.ONL.on=false}
 function wipeMine(){var q0=D.q,uid=S.uid;resetD();return q0.catch(function(){}).then(function(){return S.db.collection('players/'+uid+'/logs').get()}).then(function(q){var ps=[];q.docs.forEach(function(d){ps.push(S.db.doc('players/'+uid+'/logs/'+d.id).delete().catch(function(){}))});return Promise.all(ps)}).catch(function(){})}
 function J(){return window.JLN}
 function dMs(){var h=S.room&&S.room.v;return dayMs(h&&h.qh||24)}
@@ -3246,10 +3248,10 @@ function subLogs(){
   });
   if(!D.subs[S.uid]){ // muat log milikku sendiri sekali (pemulihan setelah muat ulang)
     D.subs[S.uid]=S.db.collection('players/'+S.uid+'/logs').onSnapshot(function(q){
-      if(D.mine.length)return;var ds=q.docs.slice().sort(function(a,b){return a.id<b.id?-1:1});
+      if(D.myLoaded||D.mine.length)return;var ds=q.docs.slice().sort(function(a,b){return a.id<b.id?-1:1});
       ds.forEach(function(d){var v=d.data();if(v&&v.a)v.a.forEach(function(r){D.mine.push(r)})});
-      var u=D.subs[S.uid];D.subs[S.uid]=function(){};try{u&&u()}catch(e){}
-    },function(){});
+      D.myLoaded=true;var u=D.subs[S.uid];D.subs[S.uid]=function(){};try{u&&u()}catch(e){}
+    },function(){D.myErr=1});
   }
 }
 function buildEvents(){
@@ -3268,6 +3270,7 @@ function persist(){
   D.q=D.q.then(function(){return S.db.doc('players/'+S.uid+'/logs/c'+pad(idx)).set({a:chunk})}).catch(function(e){if(window.JLNUI&&window.toastMP)window.toastMP(wErr(e))});
 }
 function hook(k,a,d){
+  if(!D.myLoaded)return;
   var i=D.mine.length;D.mine.push([d,k,a]);D.known[S.uid+':'+i]=1;J().mpMark(S.uid+':'+i);persist();
 }
 function startWorld(){
@@ -3286,6 +3289,7 @@ function startWorld(){
 function tick(){
   if(!D.started||!S.room)return;
   if(need()>SIMV){var mb2=$('mbusy');if(mb2){mb2.innerHTML='<span>Room ini kini butuh versi game yang lebih baru. Muat ulang halaman dengan refresh keras untuk melanjutkan.</span>';mb2.className='show'}return}
+  if(!D.myLoaded){var mb3=$('mbmsg');if(mb3&&!D.entered)mb3.textContent=D.myErr?'Gagal memuat data perusahaanmu dari server. Periksa koneksi lalu muat ulang halaman.':'Memuat data perusahaanmu dari server…';return}
   var jl=J();if(!jl.getState()||!jl.getState().mp)return;
   var evs=buildEvents(),key=evs.length+':'+(evs.length?evs[evs.length-1].id:'');
   // deteksi kejadian terlambat / hilang
