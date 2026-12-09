@@ -214,7 +214,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796829816";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796830184";</script>
 <header>
  <div class="logo">Jaga Listrik <b>Nusantara</b> <span class="edbadge">EDISI BROMO</span></div>
  <div class="co" id="co"></div>
@@ -2583,6 +2583,7 @@ $('imodal').addEventListener('click',function(e){if(e.target===$('imodal'))close
  var okHost=/^file:/.test(location.protocol)||/github\.io$/.test(location.hostname);if(!cur||!okHost||!window.fetch)return;
  function pageUrl(){return /^https?:/.test(location.protocol)?location.href.split('#')[0].split('?')[0]:PAGES}
  function swap(){try{window.jlnSave&&window.jlnSave()}catch(e){}
+  if(window.ONL&&ONL.flush&&!window.__fl){window.__fl=1;var go=function(){swap()};try{Promise.race([ONL.flush(),new Promise(function(r){setTimeout(r,3000)})]).then(go,go)}catch(e){go()}return}
   if(/^https?:/.test(location.protocol)){location.reload();return}
   try{var i,mx=setTimeout(function(){},0);for(i=0;i<=mx+50;i++){clearTimeout(i);clearInterval(i)}var r=requestAnimationFrame(function(){});for(i=0;i<=r+5;i++)cancelAnimationFrame(i)}catch(e){}
   try{window.__ro&&window.__ro.disconnect()}catch(e){}document.open();document.write(html);document.close()}
@@ -3026,7 +3027,7 @@ function sbTok(){
 }
 function sbReq(method,path,body,extra){
   return sbTok().then(function(t){var h={'apikey':SBCFG.key,'Authorization':'Bearer '+t,'Content-Type':'application/json'};if(extra)for(var k in extra)h[k]=extra[k];
-    return fetch(SBCFG.url+'/rest/v1/'+path,{method:method,headers:h,body:body?JSON.stringify(body):undefined})})
+    var bj=body?JSON.stringify(body):undefined;return fetch(SBCFG.url+'/rest/v1/'+path,{method:method,headers:h,body:bj,keepalive:!!(bj&&bj.length<60000)})})
    .then(function(r){return r.text().then(function(tx){var j=null;try{j=JSON.parse(tx)}catch(e){}
      if(!r.ok)throw {code:(r.status===401||r.status===403)?'invalid_argument':'unavailable',msg:j&&j.message};
      return j})})
@@ -3253,7 +3254,7 @@ function subLogs(){
     D.subs[S.uid]=S.db.collection('players/'+S.uid+'/logs').onSnapshot(function(q){
       if(D.myLoaded||D.mine.length)return;var ds=q.docs.slice().sort(function(a,b){return a.id<b.id?-1:1});
       ds.forEach(function(d){var v=d.data();if(v&&v.a)v.a.forEach(function(r){D.mine.push(r)})});
-      D.myLoaded=true;var u=D.subs[S.uid];D.subs[S.uid]=function(){};try{u&&u()}catch(e){}
+      lsMerge();D.myLoaded=true;var u=D.subs[S.uid];D.subs[S.uid]=function(){};try{u&&u()}catch(e){}
     },function(){D.myErr=1});
   }
 }
@@ -3268,13 +3269,19 @@ function buildEvents(){
   evs.sort(function(a,b){return a.d-b.d||a.o-b.o||a.jt-b.jt||a.seq-b.seq});
   return evs;
 }
+function lsKey(){return 'jln_mine_'+S.code+'_'+S.uid}
+function lsSave(){try{localStorage.setItem(lsKey(),JSON.stringify(D.mine))}catch(e){}}
+function lsMerge(){try{var raw=localStorage.getItem(lsKey());if(!raw)return;var ls=JSON.parse(raw);if(!(ls instanceof Array)||ls.length<=D.mine.length)return;
+  for(var i=0;i<D.mine.length;i++)if(JSON.stringify(ls[i])!==JSON.stringify(D.mine[i]))return;
+  var from=D.mine.length;D.mine=ls;persistFrom(from)}catch(e){}}
+function persistFrom(from){for(var idx=Math.floor(from/CH);idx<=Math.floor((D.mine.length-1)/CH);idx++){(function(ix){var chunk=D.mine.slice(ix*CH,ix*CH+CH);D.q=D.q.then(function(){return S.db.doc('players/'+S.uid+'/logs/c'+pad(ix)).set({a:chunk})}).catch(function(){})})(idx)}}
 function persist(){
   var idx=Math.floor((D.mine.length-1)/CH),chunk=D.mine.slice(idx*CH);
   D.q=D.q.then(function(){return S.db.doc('players/'+S.uid+'/logs/c'+pad(idx)).set({a:chunk})}).catch(function(e){if(window.JLNUI&&window.toastMP)window.toastMP(wErr(e))});
 }
 function hook(k,a,d){
   if(!D.myLoaded)return;
-  var i=D.mine.length;D.mine.push([d,k,a]);D.known[S.uid+':'+i]=1;J().mpMark(S.uid+':'+i);persist();
+  var i=D.mine.length;D.mine.push([d,k,a]);D.known[S.uid+':'+i]=1;J().mpMark(S.uid+':'+i);lsSave();persist();
 }
 function startWorld(){
   if(!S.room||!S.me||need()>SIMV)return;
@@ -3324,7 +3331,7 @@ function tick(){
  else if(p.error_code){S.err=/expired|invalid/i.test(p.error_code+' '+(p.error_description||''))?'Tautan reset kedaluwarsa atau sudah dipakai. Minta tautan baru lewat Lupa kata sandi.':'Tautan reset tidak valid.';setTimeout(open,700)}
 })();
 function setProfile(nm,lg,col){if(!S.db||!S.me)return Promise.resolve();var nv={};for(var k in S.me)nv[k]=S.me[k];nv.name=String(nm||nv.name||'Perusahaan').slice(0,28);nv.logo=lg|0;nv.col=col||nv.col;return S.db.doc('players/'+S.uid).set(nv).then(function(){S.me=nv}).catch(function(){})}
-window.ONL={open:open,state:S,on:false,catching:false,tick:tick,start:startWorld,setProfile:setProfile,isHost:function(){return !!(S.room&&S.room.uid===S.uid)},reqOk:function(){return need()>=2}};
+window.ONL={flush:function(){return D.q},open:open,state:S,on:false,catching:false,tick:tick,start:startWorld,setProfile:setProfile,isHost:function(){return !!(S.room&&S.room.uid===S.uid)},reqOk:function(){return need()>=2}};
 
 })();
 </script>
