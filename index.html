@@ -215,7 +215,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796888903";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796890131";</script>
 <header>
  <div class="logo">Jaga Listrik <b>Nusantara</b> <span class="edbadge">EDISI BROMO</span></div>
  <div class="co" id="co"></div>
@@ -448,7 +448,7 @@ function genMap(seed,opt){
  if(legacy){srcs('coal',[1945,1945,1945,1945,1960,1985,1990,2000,2012]);srcs('gas',[1965,1975,1980,1995,2010,2018]);srcs('oil',[1945,1945,1945,1945,1955,1960,1970,1985,2002])}
  var hydro=[];function mkHydro(){mains.forEach(function(o){var nl=o.rx>3?1+(legacy?1:TY.hn):1+(!legacy&&TY.hn>1?1:0),tries2=0,made=0;for(;made<nl&&tries2<30;tries2++){var pt=samplePt(o,.3,.8,hydro.map(function(h){return [h[2],h[3]]}));if(!pt)continue;var qv=+(R(.7,1.4)*(!legacy&&T==='plain'?1.15:1)).toFixed(2);if(made===0&&rng()<.6){hydro.push([genName(rng,used)+' (danau)','lake',+pt[0].toFixed(2),+pt[1].toFixed(2),qv,+R(.1,.25).toFixed(2),+R(.05,.1).toFixed(2),+R(-.5,.5).toFixed(2)])}else{var a=R(0,6.28),pts=[[pt[0]-.35*Math.cos(a),pt[1]-.35*Math.sin(a)],[pt[0],pt[1]],[pt[0]+.35*Math.cos(a),pt[1]+.35*Math.sin(a)]].map(function(z){return [+z[0].toFixed(2),+z[1].toFixed(2)]});hydro.push(['Sungai '+genName(rng,used),'river',+pt[0].toFixed(2),+pt[1].toFixed(2),qv,pts])}made++}})}
  function mkY0(){var ord=gkeys.slice().sort(function(a,b){return grids[b].d-grids[a].d});ord.forEach(function(g,i){grids[g].y0=i<2?1945:Math.min(1990,1945+10*i+Math.floor(rng()*8))});
-  gkeys.forEach(function(g){var cs=cities.filter(function(c){return c.g===g}),gy=grids[g].y0,tot=grids[g].d;cs.forEach(function(c,j){c.y0=j===0?Math.max(1945,gy-8):Math.min(2010,gy+6*j+Math.floor(rng()*12));c.pop=Math.max(.05,+(tot/100*(c.big?1.2:.4)).toFixed(2))})})}
+  gkeys.forEach(function(g){var cs=cities.filter(function(c){return c.g===g}),gy=grids[g].y0,tot=grids[g].d;cs.forEach(function(c,j){c.y0=j===0?Math.max(1945,gy-8):Math.min(2010,gy+6*j+Math.floor(rng()*12));if(!legacy&&j===1&&gy<=1952)c.y0=Math.max(1945,gy-5);c.pop=Math.max(.05,+(tot/100*(c.big?1.2:.4)).toFixed(2))})})}
  function newFuel(){
   var ord=mains.slice().sort(function(a,b){return b.A-a.A});
   function elev(x,y){var e=0,r,Q,sv,q,a,b,dx,dy,l2,t,px,py,v;for(r=0;r<ridges.length;r++){Q=ridges[r];sv=Q[Q.length-1];for(q=0;q<Q.length-2;q++){a=Q[q];b=Q[q+1];dx=b[0]-a[0];dy=b[1]-a[1];l2=dx*dx+dy*dy;t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l2));px=a[0]+t*dx-x;py=a[1]+t*dy-y;v=sv*Math.exp(-(px*px+py*py)/.2);if(v>e)e=v}}for(q=0;q<volc.length;q++){dx=x-volc[q][1];dy=y-volc[q][2];v=.95*Math.exp(-(dx*dx+dy*dy)/.05);if(v>e)e=v}return Math.min(1,e)}
