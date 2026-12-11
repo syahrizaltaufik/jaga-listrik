@@ -215,7 +215,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796960567";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796963111";</script>
 <header>
  <div class="logo">Jaga Listrik <b>Nusantara</b> <span class="edbadge">EDISI BROMO</span></div>
  <div class="co" id="co"></div>
@@ -3080,10 +3080,11 @@ function ambSrc(k){if(AMB[k])return AMB[k];var o=ambBuild(AC,k,aG);return AMB[k]
 window.JLN_RENDER_AMB=function(ctx,k,len){var old=NB;AC=AC||null;var oa=AC;AC=ctx;mkNoise();var o=ambBuild(ctx,k,ctx.destination);o.gain.setValueAtTime(AMBV[k]||.4,0);var r=ctx.startRendering();AC=oa;NB=old;return r};
 function ambUpdate(){if(!AC||!ST.amb)return;var J=window.JLN,S;try{S=J&&J.getState&&J.getState()}catch(e){S=null}
   var want={};for(var c in AMBV)want[c]=0;
-  if(S&&S.plants&&S.cos&&S.cos.length&&!(window.JLN_PAUSED&&window.JLN_PAUSED())){var me=J.me(),z=window.JLN_ZOOM?window.JLN_ZOOM():1,zf=Math.max(.08,Math.min(1,(z-.8)/3));
+  if(S&&S.plants&&S.cos&&S.cos.length&&!(window.JLN_PAUSED&&window.JLN_PAUSED())){var me=J.me(),z=window.JLN_ZOOM?window.JLN_ZOOM():1,zf=Math.max(.5,Math.min(1,.5+(z-.8)/2.5));
     S.plants.forEach(function(p){if(p.co!==me||p.bl>0||p.dead||p.out>0||!(p.last>0))return;var k=AMBCL[p.t];if(k)want[k]+=1});
-    for(var k in want)want[k]=Math.min(1,Math.sqrt(want[k]/6))*zf}
-  for(var k in want){if(!want[k]&&!AMB[k])continue;var a=ambSrc(k);a.g.gain.setTargetAtTime(want[k]*AMBV[k]*.5,AC.currentTime,.6)}}
+    for(var k in want)want[k]=want[k]?Math.min(1,.45+.55*Math.sqrt(want[k]/6))*zf:0}
+  for(var k in want){if(!want[k]&&!AMB[k])continue;var a=ambSrc(k);a.g.gain.setTargetAtTime(want[k]*AMBV[k]*1.7,AC.currentTime,.6)}}
+window.JLN_AMBDBG=function(){var o={};for(var k in AMB)o[k]=AMB[k].g.gain.value;return o};
 function ambStart(){if(!ST.amb||ambT||!ensureAC())return;ambT=setInterval(ambUpdate,1500);ambUpdate()}
 function ambStop(){if(ambT){clearInterval(ambT);ambT=null}for(var k in AMB)try{AMB[k].g.gain.value=0}catch(e){}}
 document.addEventListener('click',function(e){if(!started)return;var b=e.target.closest&&e.target.closest('button,.btn,[data-act],[data-set]');if(b)sfx('click')},true);
