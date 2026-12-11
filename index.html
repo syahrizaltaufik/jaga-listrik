@@ -215,7 +215,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796959585";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1796960567";</script>
 <header>
  <div class="logo">Jaga Listrik <b>Nusantara</b> <span class="edbadge">EDISI BROMO</span></div>
  <div class="co" id="co"></div>
@@ -2969,7 +2969,7 @@ function restore(root){if(root.nodeType===3){var o=origT.get(root);if(o){root.da
 function applyLang(){document.documentElement.lang=ST.lang==='en'?'en':'id';if(mo)mo.disconnect();if(ST.lang==='en'){walk(document.body);document.title=TR(document.title)}else{restore(document.body);document.title='Jaga Listrik Nusantara'}observe();window.dispatchEvent(new Event('resize'))}
 /* ---------- Suara: musik dinamis, efek, ambient (WebAudio chiptune) ---------- */
 var AC=null,mG=null,sG=null,aG=null,timer=null,nextT=0,on=false,started=false;
-function ensureAC(){if(AC)return true;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;AC=new C();var cmp=AC.createDynamicsCompressor();mG=AC.createGain();sG=AC.createGain();aG=AC.createGain();mG.gain.value=ST.vol*2.2;sG.gain.value=ST.sv*3;aG.gain.value=ST.sv*2;mG.connect(cmp);sG.connect(cmp);aG.connect(cmp);cmp.connect(AC.destination);mkNoise();return true}catch(e){AC=null;return false}}
+function ensureAC(){if(AC)return true;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;AC=new C();var cmp=AC.createDynamicsCompressor();mG=AC.createGain();sG=AC.createGain();aG=AC.createGain();mG.gain.value=ST.vol*2.2;sG.gain.value=ST.sv*3;aG.gain.value=ST.sv*2;mG.connect(cmp);var dl=AC.createDelay(1.5),fb=AC.createGain(),lp=AC.createBiquadFilter(),wt=AC.createGain();dl.delayTime.value=.46;fb.gain.value=.42;lp.type='lowpass';lp.frequency.value=1800;wt.gain.value=.38;mG.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(wt);wt.connect(cmp);sG.connect(cmp);aG.connect(cmp);cmp.connect(AC.destination);mkNoise();return true}catch(e){AC=null;return false}}
 var NB=null;function mkNoise(){var n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;NB=b}
 var PWC={};function pw(duty){var k=duty;if(PWC[k])return PWC[k];var N=48,re=new Float32Array(N),im=new Float32Array(N);for(var n=1;n<N;n++){re[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*duty);im[n]=2/(n*Math.PI)*(1-Math.cos(n*Math.PI*duty))}return PWC[k]=AC.createPeriodicWave(re,im)}
 function env(g,t,a,v,d,len){g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(a+.01,d||len))}
@@ -2977,6 +2977,7 @@ function tone(dst,t,f,len,v,o){o=o||{};var os=AC.createOscillator(),g=AC.createG
   var a=o.a||.005;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+a);if(o.sus){g.gain.setValueAtTime(v,t+Math.max(a,len-.06));g.gain.linearRampToValueAtTime(0.0001,t+len)}else g.gain.exponentialRampToValueAtTime(0.0001,t+(o.dec||len));os.connect(g);g.connect(dst);os.start(t);os.stop(t+len+.05)}
 function noise(dst,t,len,v,ftype,ff,q,dec){var s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();s.buffer=NB;s.loop=true;f.type=ftype||'highpass';f.frequency.value=ff||4000;f.Q.value=q||1;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+(dec||len));s.connect(f);f.connect(g);g.connect(dst);s.start(t,Math.random()*1.5);s.stop(t+len+.05)}
 function strings(dst,t,f,len,v){[-6,6].forEach(function(dt){var os=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();os.type='sawtooth';os.frequency.value=f;os.detune.value=dt;fl.type='lowpass';fl.frequency.value=1100;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+.5);g.gain.setValueAtTime(v,t+len-.5);g.gain.linearRampToValueAtTime(0.0001,t+len);os.connect(fl);fl.connect(g);g.connect(dst);os.start(t);os.stop(t+len+.05)})}
+function swell(dst,t,len,v,ff){var s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();s.buffer=NB;s.loop=true;f.type='bandpass';f.frequency.setValueAtTime(ff||600,t);f.frequency.linearRampToValueAtTime((ff||600)*1.6,t+len/2);f.frequency.linearRampToValueAtTime((ff||600)*.8,t+len);f.Q.value=.8;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+len*.5);g.gain.linearRampToValueAtTime(0.0001,t+len);s.connect(f);f.connect(g);g.connect(dst);s.start(t,Math.random()*1.5);s.stop(t+len+.05)}
 function bell(dst,t,f,v){tone(dst,t,f,.9,v,{type:'sine',dec:.9});tone(dst,t,f*2.76,.4,v*.4,{type:'sine',dec:.35});tone(dst,t,f*5.4,.2,v*.2,{type:'sine',dec:.18})}
 function kick(dst,t,v){var os=AC.createOscillator(),g=AC.createGain();os.frequency.setValueAtTime(140,t);os.frequency.exponentialRampToValueAtTime(44,t+.18);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.3);os.connect(g);g.connect(dst);os.start(t);os.stop(t+.35)}
 function snare(dst,t,v){noise(dst,t,.18,v,'bandpass',1800,.8,.12);tone(dst,t,190,.1,v*.5,{type:'triangle',dec:.08})}
@@ -2996,31 +2997,34 @@ var forceMood=null;function getMood(){if(forceMood)return forceMood;var J=window
   if(S.act&&S.act.some(function(e){return e.type==='blk'&&mine[e.g]}))return 'crisis';
   if((S.dmm||1)>=(mood==='maju'?1.25:1.35))return 'maju';
   return 'normal'}
+function pad(dst,t,f,len,v,sweep){[-7,0,7].forEach(function(dt,i){var os=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();os.type=i===1?'triangle':'sawtooth';os.frequency.value=f;os.detune.value=dt;fl.type='lowpass';fl.Q.value=.7;fl.frequency.setValueAtTime(sweep?500:800,t);fl.frequency.linearRampToValueAtTime(sweep?1500:1000,t+len*.55);fl.frequency.linearRampToValueAtTime(sweep?600:800,t+len);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+len*.35);g.gain.linearRampToValueAtTime(0.0001,t+len);os.connect(fl);fl.connect(g);g.connect(dst);os.start(t);os.stop(t+len+.05)})}
+function glow(dst,t,f,len,v,rate){var os=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter(),lf=AC.createOscillator(),lg=AC.createGain(),tg=AC.createGain(),tl=AC.createOscillator(),tlg=AC.createGain();os.type='sine';o2.type='triangle';os.frequency.value=f;o2.frequency.value=f*2;o2.detune.value=5;fl.type='lowpass';fl.Q.value=.3;fl.frequency.value=1100;lf.frequency.value=rate||.11;lg.gain.value=300;lf.connect(lg);lg.connect(fl.frequency);tl.frequency.value=(rate||.11)*1.7;tlg.gain.value=v*.25;tl.connect(tlg);tlg.connect(tg.gain);tg.gain.value=1;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+len*.45);g.gain.linearRampToValueAtTime(0.0001,t+len);var o2g=AC.createGain();o2g.gain.value=.35;os.connect(fl);o2.connect(o2g);o2g.connect(fl);fl.connect(g);g.connect(tg);tg.connect(dst);[os,o2,lf,tl].forEach(function(x){x.start(t);x.stop(t+len+.1)})}
+function spark(dst,t,f,v){tone(dst,t,f,.35,v,{type:'sine',dec:.35})}
 function playBar(t0){
   var m=getMood();if(m!==curMood){curMood=m;nb=0}mood=m;
-  var bpm=m==='crisis'?88:m==='calm'?96:104,B=60/bpm,q=B/2,s16=B/4,sc=m==='crisis'?MIN:MAJ,sh=m==='maju'?2:0,dst=mG;
-  var sec=m==='normal'?(Math.floor(nb/8)%2?'B':'A'):m==='maju'?'C':m==='crisis'?'X':'Q',i=nb%8,pr=m==='crisis'?PM:(sec==='A'||sec==='Q'?P1:(i<4?P1:P2)),r=pr[i%4];
-  var chord=[r,r+2,r+4];
-  /* dengung generator */
-  if(i===0)hum(dst,t0,B*4*8,m==='crisis'?.05:.035);
-  /* pad gesek */
-  if(m!=='calm'){chord.forEach(function(d,k){strings(dst,t0,dgf(d-7,sc,sh),B*4,m==='maju'?.03:.022-k*.003)})}
-  /* arpeggio listrik */
-  var steps=m==='crisis'?4:(sec==='B'||sec==='C')?16:8,dt=B*4/steps,av=m==='crisis'?.05:.045;
-  for(var k=0;k<steps;k++){var dd=chord[[0,1,2,1][k%4]]+7;tone(dst,t0+k*dt,dgf(dd,sc,sh),dt*.9,av,{duty:.125,dec:dt*.9})}
-  /* bas segitiga */
-  var bp=(sec==='B'||sec==='C')?[0,1.5,2,3]:[0,2];bp.forEach(function(p){tone(dst,t0+p*B,dgf(r-14,sc,sh),B*(bp.length>2?.9:1.8),.2,{type:'triangle',dec:B*(bp.length>2?.9:1.8)})});
-  /* drum */
-  if(m==='crisis'){kick(dst,t0,.22);kick(dst,t0+2*B,.14)}
-  else if(sec==='B'||sec==='C'||(sec==='A'&&i>=4)){kick(dst,t0,.3);kick(dst,t0+2*B,.3);snare(dst,t0+B,sec==='C'?.16:.12);snare(dst,t0+3*B,sec==='C'?.16:.12);
-    if(sec!=='A'){for(var h=0;h<8;h++)hat(dst,t0+h*q,.05,h===7);if(sec==='C')kick(dst,t0+1.5*B,.2)}}
-  /* lonceng balasan */
-  if((sec==='B'||sec==='C')&&i%2===1)[4,5,4,2].forEach(function(dd,k){bell(dst,t0+2*B+k*q,dgf(r+dd+7,sc,sh),.07)});
-  if(m==='crisis'&&i%2===1)bell(dst,t0+2*B,dgf(r+4+7,sc,sh),.05);
-  /* melodi */
-  var pats=null,lv=.1;
-  if(sec==='A'&&i>=0&&nb>=0)pats=LA[i%4],lv=.1;if(sec==='B'||sec==='C'){pats=LB[i%4];lv=sec==='C'?.13:.12}
-  if(pats)pats.forEach(function(n){var f=dgf(r+n[1]+7,sc,sh);tone(dst,t0+n[0]*q,f,n[2]*q*.93,lv,{duty:.25,vib:1,sus:1,a:.01})});
+  var bpm=m==='crisis'?88:m==='calm'?96:104,B=60/bpm,q=B/2,sc=m==='crisis'?MIN:MAJ,sh=m==='maju'?2:0,dst=mG,i=nb%8,pr=m==='crisis'?PM:(m==='normal'&&Math.floor(nb/8)%2?(i<4?P1:P2):P1),r=pr[i%4],cr=m==='crisis',L=B*4;
+  /* lapisan 1: dengung dan drone dasar */
+  if(i===0)hum(dst,t0,L*8,cr?.09:.07);
+  if(i%2===0){var dl=L*2+1;pad(dst,t0,dgf(r-14,sc,sh),dl,cr?.05:.04,false);swell(dst,t0,L*2,cr?.06:.045,cr?380:560)}
+  /* lapisan 2: pad akor panjang yang saling menumpuk */
+  [r,r+2,r+4].forEach(function(d,k){pad(dst,t0,dgf(d-7,sc,sh),L+1.4,(m==='maju'?.034:.028)-k*.004,true)});
+  if(m==='normal'||m==='maju')pad(dst,t0,dgf(r+7,sc,sh),L+1.4,.012,true);
+  /* lapisan halus: glow sangat lembut, saling menyambung */
+  if(i%2===0){var gl=L*2+3,gv=cr?.03:m==='calm'?.05:.042;glow(dst,t0,dgf(r+7,sc,sh),gl,gv,.09);glow(dst,t0,dgf(r+11,sc,sh),gl,gv*.8,.13);glow(dst,t0+.5,dgf(r+14,sc,sh),gl,gv*.55,.07);if(m==='maju')glow(dst,t0+1,dgf(r+16,sc,sh),gl,gv*.5,.1)}
+  /* lapisan 3: tekstur udara dan percik listrik */
+  if(i%2===1)swell(dst,t0+B,L*2-B,.02,1900);
+  noise(dst,t0,L,cr?.006:.011,'highpass',6500,1,L);
+  var ns=cr?2:m==='calm'?3:m==='maju'?7:5;for(var k=0;k<ns;k++){var tt=t0+Math.random()*(L-.5);spark(dst,tt,(cr?dgf(r+9,sc,sh):dgf(r+14+((Math.random()*4)|0)*2,sc,sh)),cr?.018:.022)}
+  /* lapisan 4: denyut mesin jauh (halus) */
+  if(m==='normal'||m==='maju')for(var h=0;h<8;h++)noise(dst,t0+h*q,.12,.012,'bandpass',900,.8,.1);
+  if(m==='maju'&&i%2===0)kick(dst,t0,.07);
+  if(cr){kick(dst,t0,.1);kick(dst,t0+.35*B,.06);kick(dst,t0+2*B,.08);kick(dst,t0+2.35*B,.05)}
+  /* lapisan 5: arpeggio tipis sebagai kilau saja */
+  if(m!=='crisis'){for(var a=0;a<8;a++){var dd=[r,r+2,r+4,r+2][a%4]+14;tone(dst,t0+a*q,dgf(dd,sc,sh),q*.9,.011,{type:'sine',dec:q*.9})}}
+  /* lapisan 6: melodi pelengkap, jarang dan lembut */
+  if(!cr&&m!=='calm'&&i%2===0){var mn=[[4,4],[5,2],[2,4],[0,4]][(i/2)|0],lv=m==='maju'?.04:.032;tone(dst,t0+B*.5,dgf(r+mn[0]+7,sc,sh),B*3.4,lv,{type:'sine',vib:1,sus:1,a:.5});if(m==='maju')tone(dst,t0+B*.5,dgf(r+mn[0]+9,sc,sh),B*3.4,.018,{type:'sine',sus:1,a:.6})}
+  if(m==='normal'&&i%4===3)bell(dst,t0+2*B,dgf(r+4+14,sc,sh),.03);
+  if(cr&&i%2===1)bell(dst,t0+2*B,dgf(r+2,sc,sh),.035);
   nb++}
 function tickM(){if(!on||!AC)return;var guard=0;while(nextT<AC.currentTime+.7&&guard++<4){var bpmNext=curMood==='crisis'?88:curMood==='calm'?96:104;playBar(nextT);var bpm=mood==='crisis'?88:mood==='calm'?96:104;nextT+=60/bpm*4}}
 function musicStart(){if(on)return;if(!ensureAC())return;try{AC.resume&&AC.resume();on=true;nextT=AC.currentTime+.1;curMood='';nb=0;timer=setInterval(tickM,120);ambStart()}catch(e){on=false}}
