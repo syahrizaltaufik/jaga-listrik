@@ -215,7 +215,7 @@ header #speed,header .hbtns{gap:5px}
 </style>
 </head>
 <body>
-<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1797036450";</script>
+<div id="splash"><div class="sc"><svg viewBox="0 0 16 16"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg><b>BONDCABE</b><i>PRODUCTION</i></div></div><script>window.__t0=Date.now();window.JLN_BUILD="1797085623";</script>
 <header>
  <div class="logo">Jaga Listrik <b>Nusantara</b> <span class="edbadge">EDISI BROMO</span></div>
  <div class="co" id="co"></div>
@@ -901,9 +901,10 @@ function hrMonth(c,h){var base=hrBase(c.id),hc=h.hc,ag=h.age+1/12;if(hc<=0)hc=0;
  h.ev={d:S.day,ret:nr,dea:nd,res:ns,hir:hi};h.ck=null;
  if(c.h&&(lv>0||hi>0))noteFor(c.id,'SDM bulan ini: pensiun '+nr+', wafat '+nd+', resign '+ns+', direkrut '+hi+'. Total '+h.hc+' orang.'+(dn.length?' Keahlian turun: '+dn.join(', ')+'.':''),dn.length?'warn':'maint')}
 var DIRTERM=5*365;
-function dirTerm(){var d=S.dir;if(S.mp||!d)return;d.term=d.term||1;var end=d.since+d.term*DIRTERM;d.end=end;if(S.day<end)return;
- if(d.term<2){d.term=2;d.end=d.since+2*DIRTERM;note('Masa jabatan direktur '+d.name+' periode 1 selesai dan diperpanjang ke periode 2 (terakhir). Berakhir '+dateStr(d.end)+'.','maint')}
+function dirTermOne(){var d=S.dir;if(!d)return;d.term=d.term||1;var end=d.since+d.term*DIRTERM;d.end=end;if(S.day<end)return;
+ if(d.term<2&&S.day<d.since+2*DIRTERM){d.term=2;d.end=d.since+2*DIRTERM;note('Masa jabatan direktur '+d.name+' periode 1 selesai dan diperpanjang ke periode 2 (terakhir). Berakhir '+dateStr(d.end)+'.','maint')}
  else{note('Direktur '+d.name+' menyelesaikan dua periode (10 tahun) dan pensiun. Pilih direktur baru di tab SDM dan Direksi.','warn');S.dir=null}}
+function dirTerm(){if(S.mp){if(yNow()<1971)return;var o=ME;try{S.cos.forEach(function(c){if(!c.h||c.gone||!c.P)return;ME=c.id;dirTermOne()})}finally{ME=o}return}dirTermOne()}
 function hrStep(){dirTerm();HRC=true;try{S.cos.forEach(function(c){var h=hrOf(c.id);if(!h||c.gone)return;
  for(var k in h.tr){var t=h.tr[k];if(--t.left<=0){var b=k.slice(0,3),w=k.slice(3);if(w==='m')h.mg[b]=Math.min(HRMAX,h.mg[b]+1);else h.st[b]=Math.min(HRMAX,h.st[b]+1);delete h.tr[k];h.ck=null;if(c.h)noteFor(c.id,'Pelatihan selesai: '+HRN[b]+' ('+(w==='m'?'manajer':'staf')+') naik ke level '+(w==='m'?h.mg[b]:h.st[b])+'.','ok')}}
  if(c.h&&h.hc===0&&!h.wz){h.wz=1;noteFor(c.id,'Perusahaan Anda belum punya karyawan. Rekrut di tab SDM, atau nyalakan rekrut otomatis.','warn')}var rr_=hrRatio(h,c.id),tgt=Math.max(5,Math.min(95,55+60*(h.s-1)-45*Math.max(0,1-rr_)+10*Math.max(0,rr_-1)));h.sat+=(tgt-h.sat)*.04;h.ck=null;if(S.day%30===0)hrMonth(c,h);
@@ -2350,7 +2351,7 @@ function sdmHtml(){var S=J.getState(),h=J.hrOf(J.me());if(!h)return '<h4>SDM</h4
  return o}
 function renderDir(){var S=J.getState(),h=hdr('dir','SDM dan Direksi'),d=S.dir;
  h+='<h4>Direktur Anda</h4>';
- if(d){var tm=d.term||1,en=d.end||(d.since+tm*1825);h+='<div class="dcard cur">'+dirBody(d,true)+'<div class="am">'+dirFx(d)+'</div><div class="am">Periode '+tm+' dari 2 (5 tahun per periode) · berakhir '+J.dateStr(en)+(tm>=2?' · periode terakhir':'')+'</div><div class="ac"><button class="btn sm ghost" data-act="fireDir" title="Berhentikan direktur" aria-label="Berhentikan direktur">'+ico('trash')+'<span>Berhentikan</span></button></div></div>'}
+ if(d){var tm=d.term||1,en=d.end||(d.since+tm*1825);h+='<div class="dcard cur">'+dirBody(d,true)+'<div class="am">'+dirFx(d)+'</div><div class="am">'+(S.mp&&J.yNow()<1971?'Aturan masa jabatan online (5 tahun per periode, maksimal 2 periode) berlaku mulai 1 Jan 1971. Direktur yang sudah menjabat lebih dari 10 tahun pensiun pada tanggal itu.':'Periode '+tm+' dari 2 (5 tahun per periode) · berakhir '+J.dateStr(en)+(tm>=2?' · periode terakhir':''))+'</div><div class="ac"><button class="btn sm ghost" data-act="fireDir" title="Berhentikan direktur" aria-label="Berhentikan direktur">'+ico('trash')+'<span>Berhentikan</span></button></div></div>'}
  else h+='<p class="note">Belum ada direktur. Pilih salah satu kandidat di bawah. Direktur dengan keahlian yang tepat menghemat biaya, tetapi gajinya ikut naik. Masa jabatan 5 tahun, maksimal 2 periode.</p>';
  h+=sdmHtml();
  h+='<h4>Kandidat tahun '+S.cy+'</h4><div class="cand2">';
@@ -3138,7 +3139,7 @@ if(ST.lang==='en')applyLang();else observe();
 'use strict';
 /* Mode Online: lobi room (tahap 1). Data di db: players/<uid> = {room,name,col,logo,joinedAt,host,t0,qh,max} */
 var $=function(i){return document.getElementById(i)};
-var AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MAXP=4,MAXH=12,SIMV=17,ED='bromo',QH=[[.5,'30 menit'],[.75,'45 menit'],[1,'1 jam']];
+var AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',MAXP=4,MAXH=12,SIMV=18,ED='bromo',QH=[[.5,'30 menit'],[.75,'45 menit'],[1,'1 jam']];
 var S={db:null,uid:null,ready:false,state:'init',err:'',room:null,code:'',me:null,list:[],unsub:null,qh:.75,mx:4,busy:false,tick:0};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function withTimeout(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(undefined)},ms)})])}
