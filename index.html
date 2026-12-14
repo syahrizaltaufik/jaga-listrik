@@ -994,7 +994,7 @@ function stepWeather(){GKEYS.forEach(function(g){var w=S.weather[g];w.hyd=Math.m
 function kpiNew(k){return{k:k,n:0,XO:0,SH:0,RS:0,PO:0,MO:0,FO:0,FD:0,MD:0,E:0,C:0,P:0,Pn:0}}
 function kpiRoll(K,w,k){var a=K[w];if(!a){K[w]=kpiNew(k);return K[w]}if(a.k!==k){K[w]=kpiNew(k)}return K[w]}
 function kpiStep(){var d=dateOf(S.day),ym=d.getUTCFullYear()*12+d.getUTCMonth(),yr=d.getUTCFullYear();
- S.plants.forEach(function(p){if(p.bl>0&&!p.rl)return;var q=ps(p),dmn=q.mw,K=p.K||(p.K={}),m=kpiRoll(K,'m',ym),y=kpiRoll(K,'y',yr),dd=kpiRoll(K,'d',Math.floor(yr/10)),sh=0,rs=0,po=0,mo=0,fo=0,fd=0,md=0,e=0,pp=0,pn=0,xo=0;
+ S.plants.forEach(function(p){if(p.bl>0&&!p.rl)return;var q=ps(p),dmn=q.mw*Math.max(1,q.cf),K=p.K||(p.K={}),m=kpiRoll(K,'m',ym),y=kpiRoll(K,'y',yr),dd=kpiRoll(K,'d',Math.floor(yr/10)),sh=0,rs=0,po=0,mo=0,fo=0,fd=0,md=0,e=0,pp=0,pn=0,xo=0;
   if(p.bl>0&&p.rl)po=24;else if(p.dead)fo=24;else if(p.mt>0&&!(p.mpl>0))po=24;else if(p.out>0&&!(p.pl>0)){if(p.omo)mo=24;else{fo=24;if(p.oxt)xo=24}}
   else{if((p.last||0)>1e-6)sh=24;else rs=24;e=(p.last||0)*24;var pf=perfOf(p),ov=p.age-q.mi,f=ov>30?.7:ov>0?.88:1;fd=24*(1-pf)+24*pf*(1-f);md=p.mo?24*p.mo.c:0;if(p.mt>0&&p.mpl>0)po=24*p.mpl;else if(p.out>0&&p.pl>0)fd+=24*p.pl;if(!p.off&&!(p.su>0)){pp=p.pot||0;pn=1}}
   [m,y,dd].forEach(function(a){a.n++;a.XO=(a.XO||0)+xo;a.C+=24*dmn;a.SH+=sh;a.RS+=rs;a.PO+=po;a.MO+=mo;a.FO+=fo;a.FD+=fd;a.MD+=md;a.E+=e;a.P+=pp;a.Pn+=pn})})}
@@ -1002,7 +1002,7 @@ function kpiCalc(list,w){var T={SH:0,PO:0,MO:0,FO:0,FD:0,MD:0,E:0,C:0},nE=0,dE=0
  list.forEach(function(p){var a=p.K&&p.K[w];if(!a||!a.n)return;found++;var PH=24*a.n,wt=a.C/PH,AH=PH-a.PO-a.MO-a.FO;T.SH+=a.SH;T.PO+=a.PO;T.MO+=a.MO;T.FO+=a.FO;T.FD+=a.FD;T.MD+=a.MD;T.E+=a.E;T.C+=a.C;
   var XO=a.XO||0;nE+=wt*(AH-a.FD-a.MD);nX+=wt*(AH+XO-a.FD-a.MD);dE+=wt*PH;nXF+=wt*(a.FO-XO+a.FD);dXF+=wt*(a.FO-XO+a.SH);nS+=wt*(a.PO+a.MO);dS+=wt*PH;nF+=wt*(a.FO+a.FD);dF+=wt*(a.FO+a.SH);if(a.Pn)dpn+=(a.P/a.Pn)*PH});
  if(!found)return null;
- return{sale:T.E/1000,ncf:T.C>0?T.E/T.C*100:null,eaf:dE>0?nE/dE*100:null,xeaf:dE>0?nX/dE*100:null,xefor:dXF>0?nXF/dXF*100:null,efor:dF>0?nF/dF*100:null,sof:dS>0?nS/dS*100:null,sh:T.SH,poh:T.PO,moh:T.MO,soh:T.PO+T.MO,foh:T.FO,efdh:T.FD,epdh:T.MD,dmp:T.C>0?dpn/T.C*100:null,units:found}}
+ return{sale:T.E/1000,ncf:T.C>0?Math.min(100,T.E/T.C*100):null,eaf:dE>0?nE/dE*100:null,xeaf:dE>0?nX/dE*100:null,xefor:dXF>0?nXF/dXF*100:null,efor:dF>0?nF/dF*100:null,sof:dS>0?nS/dS*100:null,sh:T.SH,poh:T.PO,moh:T.MO,soh:T.PO+T.MO,foh:T.FO,efdh:T.FD,epdh:T.MD,dmp:T.C>0?dpn/T.C*100:null,units:found}}
 function dispatchGrid(g){var Yn=yNow();
  var cs=S.cos,n=cs.length,A=[],lists=[],served=[],i,j,blk=S.act.some(function(e){return e.type==='blk'&&e.g===g});
  for(i=0;i<n;i++){A.push(0);lists.push([]);served.push(0)}
